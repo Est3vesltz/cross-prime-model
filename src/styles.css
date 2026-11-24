@@ -1,0 +1,293 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system - CT de Cross Training e Funcional (tema escuro)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sand: var(--sand);
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(20 30 40 / 0.04), 0 12px 32px -12px rgb(20 30 40 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(20 30 40 / 0.05), 0 22px 48px -16px rgb(20 30 40 / 0.22);
+}
+
+:root {
+  --radius: 10px;
+  --background: #101214;
+  --foreground: #F4F1EA;
+  --card: color-mix(in oklab, #101214 96%, white);
+  --card-foreground: #F4F1EA;
+  --popover: color-mix(in oklab, #101214 96%, white);
+  --popover-foreground: #F4F1EA;
+  --primary: #FF5A1F;
+  --primary-hover: color-mix(in oklab, #FF5A1F 82%, black);
+  --primary-foreground: #101214;
+  --secondary: #1B1F23;
+  --secondary-foreground: #FF5A1F;
+  --sand: #1B1F23;
+  --muted: #1B1F23;
+  --muted-foreground: color-mix(in oklab, #F4F1EA 70%, black);
+  --accent: #FFC43D;
+  --accent-hover: color-mix(in oklab, #FFC43D 84%, black);
+  --accent-foreground: #101214;
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: #ffffff;
+  --border: color-mix(in oklab, #1B1F23 86%, white);
+  --input: color-mix(in oklab, #1B1F23 86%, white);
+  --ring: #FF5A1F;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  blockquote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 16px color-mix(in oklab, var(--primary) 0%, transparent);
+  }
+}
+
+@utility reveal {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility float-soft {
+  animation: soft-float 7s ease-in-out infinite;
+}
+
+@utility pulse-ring {
+  animation: gentle-pulse 2.6s ease-out infinite;
+}
+
+@utility card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Escala tipográfica fluida do hero (320px -> 1440px) */
+@utility hero-eyebrow {
+  font-size: clamp(0.625rem, 0.52rem + 0.32vw, 0.75rem);
+  line-height: 1.4;
+  letter-spacing: clamp(0.1em, 0.08em + 0.06vw, 0.14em);
+}
+
+@utility hero-title {
+  font-size: clamp(2.15rem, 1.6rem + 3.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+@utility hero-sub {
+  font-size: clamp(0.9375rem, 0.86rem + 0.42vw, 1.125rem);
+  line-height: 1.65;
+  letter-spacing: 0.002em;
+  text-wrap: pretty;
+}
+
+@utility hero-meta {
+  font-size: clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+
+@utility section-pad {
+  padding-block: 4.5rem;
+  @media (width >= 40rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 7rem;
+  }
+}
+
+@utility btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+  @media (width >= 40rem) {
+    padding: 0.85rem 1.6rem;
+    font-size: 0.95rem;
+  }
+  &:hover {
+    transform: translateY(-2px);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+
+@utility btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-soft);
+  &:hover {
+    background-color: var(--primary-hover);
+  }
+}
+
+@utility btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  &:hover {
+    background-color: var(--accent-hover);
+  }
+}
+
+@utility btn-outline {
+  border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);
+  color: var(--primary);
+  background-color: transparent;
+  &:hover {
+    background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+}
+
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1.5px;
+    width: 100%;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@utility defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@utility surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
