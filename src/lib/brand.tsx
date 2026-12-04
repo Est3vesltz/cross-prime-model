@@ -92,7 +92,7 @@ export const DEFAULT_BRAND: BrandSettings = {
   radius: 10,
   fontPair: "barlow-condensed",
   logoUrl: null,
-  logoText: "Seu logo aqui",
+  logoText: "FORJA",
 };
 
 const STORAGE_KEY = "brand-settings-cross-v1";
